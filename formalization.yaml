@@ -1,0 +1,122 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 504 on the minimax angle"
+  description: >
+    The minimax angle is determined at both dyadic endpoints. Binary perturbations
+    of a triangle and a hierarchy of equally spaced directions prove Sendov's two
+    upper bounds. The full interval formula is proved for n = 3. Five-point and
+    ten-point configurations contradict a cardinality estimate in the proof of
+    Lemma 4.1 of Sendov (1995). The general lower thresholds remain open in this formalization.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+sources:
+  - title: "Erdős Problem 504"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/504.lean"
+    type: "Lean challenge statements"
+    license: "Apache-2.0"
+    relationship: "adapts"
+    note: >
+      The definition of minimaxAngle and the two Erdős–Szekeres theorem signatures in Challenge.lean
+      are transcribed from this source. Defs.lean repeats the same definition.
+  - title: "On an extremum problem in the plane"
+    authors: ["George Szekeres"]
+    id: "American Journal of Mathematics 63 (1941), 208–210"
+    type: "article"
+    relationship: "formalizes"
+  - title: "On some extremum problems in elementary geometry"
+    authors: ["Paul Erdős", "George Szekeres"]
+    id: "https://combinatorica.hu/~p_erdos/1960-09.pdf"
+    location: "Theorem 1 and Theorem 3"
+    type: "article"
+    relationship: "formalizes"
+  - title: "Minimax of the angles in a plane configuration of points"
+    authors: ["Blagovest Sendov"]
+    id: "https://doi.org/10.1007/BF01874605"
+    location: "Theorem 4.1, the constructions in Lemma 4.3, and case s.2 in the proof of Lemma 4.1 on page 40"
+    type: "article"
+    relationship: "formalizes"
+    note: "The constructions and the first complete interval are formalized."
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10", "52C35"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Codex"
+status:
+  scope: >
+    All six packaged declarations have proofs. These cover both upstream dyadic
+    endpoints, Sendov’s general upper bound, his first complete interval, and two
+    counterexamples to the fixed-s induction estimate. The general equality for
+    n ≥ 4 still requires lower bounds at both transitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos504.erdos_504"
+      file: "Erdos504Sendov/ErdosSzekeres.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos504.erdos_504.variants.endpoint"
+      file: "Erdos504Sendov/Endpoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos504.sendov_upper"
+      file: "Erdos504Sendov/SendovBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos504.sendov_three"
+      file: "Erdos504Sendov/SendovBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos504.sendov_s2_five"
+      file: "Erdos504Sendov/Counterexamples.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos504.sendov_s2_ten"
+      file: "Erdos504Sendov/Counterexamples.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+review:
+  status: "self-assessed"
+  notes: >
+    The ordinary configurations in the two certificates are in general position.
+    Both lie in case s.2, at u = 11/2 and u = 15/2 respectively. The intermediate
+    maxima on page 40 are 4 + 1/4 and 8 + 1/64, whereas Lemma 4.1 itself allows
+    five and ten points, respectively.
+alignment:
+  namespace: "Erdos504"
+  statements:
+    - lean: "Erdos504.erdos_504"
+      module: "Solution"
+      status: "proved"
+      note: "Erdős–Szekeres dyadic endpoint, upstream declaration"
+    - lean: "Erdos504.erdos_504.variants.endpoint"
+      module: "Solution"
+      status: "proved"
+      note: "Erdős–Szekeres endpoint with one point removed, upstream declaration"
+    - lean: "Erdos504.sendov_upper"
+      module: "Solution"
+      status: "proved"
+      note: "Upper inequality on both branches of the upstream Sendov formula"
+    - lean: "Erdos504.sendov_three"
+      module: "Solution"
+      status: "proved"
+      note: "Exact values at N = 5, 6, 7, 8"
+    - lean: "Erdos504.sendov_s2_five"
+      module: "Solution"
+      status: "proved"
+      note: "Five-point witness to the fixed-s induction estimate on page 40"
+    - lean: "Erdos504.sendov_s2_ten"
+      module: "Solution"
+      status: "proved"
+      note: "Ten-point witness to the same induction estimate"

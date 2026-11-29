@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos504.erdos_504",
+    "Erdos504.erdos_504.variants.endpoint",
+    "Erdos504.sendov_upper",
+    "Erdos504.sendov_three",
+    "Erdos504.sendov_s2_five",
+    "Erdos504.sendov_s2_ten"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
